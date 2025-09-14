@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS rewards (
 -- Create podcasts table
 CREATE TABLE IF NOT EXISTS podcasts (
   id SERIAL PRIMARY KEY,
-  title TEXT NOT NULL,
+  title TEXT UNIQUE NOT NULL,
   description TEXT,
   youtube_url TEXT NOT NULL,
   thumbnail_url TEXT,
