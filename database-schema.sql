@@ -16,7 +16,8 @@ CREATE TABLE IF NOT EXISTS rewards (
   unlocks_at_level INTEGER NOT NULL,
   type TEXT CHECK (type IN ('quote', 'puzzle_piece')) NOT NULL,
   content TEXT NOT NULL,
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+  UNIQUE(unlocks_at_level, type, content)
 );
 
 -- Create podcasts table
