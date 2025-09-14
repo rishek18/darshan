@@ -42,9 +42,9 @@ ON CONFLICT (level_number) DO NOTHING;
 INSERT INTO rewards (unlocks_at_level, type, content) VALUES
   (2, 'quote', 'The quieter you become, the more you can hear.'),
   (3, 'quote', 'Patience is the calm acceptance that things can happen in a different order than the one you have in your mind.'),
-  (4, 'quote', 'Peace comes from within. Do not seek it without.'),
+  (4, 'quote', 'Peace comes from within. Do not seek it without.'),  
   (5, 'quote', 'The present moment is the only time over which we have dominion.')
-ON CONFLICT DO NOTHING;
+ON CONFLICT (unlocks_at_level, type, content) DO NOTHING;
 
 -- Insert seed data for podcasts table
 INSERT INTO podcasts (title, description, youtube_url, thumbnail_url, "order") VALUES
