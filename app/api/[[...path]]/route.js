@@ -27,6 +27,8 @@ async function handleRoute(request, { params }) {
   const route = `/${path.join('/')}`
   const method = request.method
 
+  console.log('API Route Debug:', { path, route, method, params })
+
   try {
     // Root endpoint
     if (route === '/' && method === 'GET') {
